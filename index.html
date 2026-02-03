@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Work Progress Tracker</title>
+    <title>Work Tracker - Tim Edition</title>
     <style>
         /* CSS - TAMPILAN */
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { 
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-            background: #f4f7f9; 
+            background: #f0f4f8; 
             display: flex; 
             justify-content: center; 
             padding: 40px 20px; 
@@ -17,29 +17,42 @@
 
         .container { 
             width: 100%; 
-            max-width: 500px; 
+            max-width: 550px; 
             background: white; 
             padding: 25px; 
             border-radius: 15px; 
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05); 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
         }
 
         header { text-align: center; margin-bottom: 25px; }
-        header h1 { color: #2c3e50; font-size: 1.5rem; margin-bottom: 5px; }
+        header h1 { color: #2c3e50; font-size: 1.6rem; margin-bottom: 5px; }
         header p { color: #7f8c8d; font-size: 0.9rem; }
 
         /* Progress Bar */
-        .progress-section { margin-bottom: 25px; }
+        .progress-section { margin-bottom: 25px; background: #fff; padding: 10px; border-radius: 10px; border: 1px solid #eee; }
         .progress-info { display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 8px; font-size: 0.85rem; }
-        .progress-bar { background: #ecf0f1; height: 10px; border-radius: 10px; overflow: hidden; }
+        .progress-bar { background: #ecf0f1; height: 12px; border-radius: 10px; overflow: hidden; }
         #progressFill { background: #27ae60; height: 100%; width: 0%; transition: width 0.4s ease; }
 
         /* Input Card */
-        .input-card { display: flex; flex-direction: column; gap: 10px; margin-bottom: 25px; background: #f8f9fa; padding: 15px; border-radius: 10px; }
-        input { padding: 10px; border: 1px solid #ddd; border-radius: 6px; outline: none; }
-        input:focus { border-color: #3498db; }
-        button#addBtn { background: #3498db; color: white; border: none; padding: 10px; border-radius: 6px; cursor: pointer; font-weight: bold; }
-        button#addBtn:hover { background: #2980b9; }
+        .input-card { display: flex; flex-direction: column; gap: 10px; margin-bottom: 25px; background: #f8f9fa; padding: 15px; border-radius: 10px; border: 1px solid #e9ecef; }
+        input { padding: 12px; border: 1px solid #ddd; border-radius: 8px; outline: none; font-size: 0.9rem; }
+        input:focus { border-color: #3498db; box-shadow: 0 0 5px rgba(52, 152, 219, 0.2); }
+        
+        .row { display: flex; gap: 10px; }
+        .row input { flex: 1; }
+
+        button#addBtn { 
+            background: #2c3e50; 
+            color: white; 
+            border: none; 
+            padding: 12px; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            transition: 0.3s;
+        }
+        button#addBtn:hover { background: #1a252f; }
 
         /* Task List */
         ul { list-style: none; }
@@ -47,39 +60,41 @@
             display: flex; 
             justify-content: space-between; 
             align-items: center; 
-            padding: 12px; 
+            padding: 15px; 
             border-bottom: 1px solid #f1f1f1; 
-            animation: fadeIn 0.3s ease;
+            background: #fff;
+            transition: 0.2s;
         }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        li:hover { background: #fcfcfc; }
 
-        .task-info { display: flex; flex-direction: column; }
-        .task-name { font-weight: 600; color: #2c3e50; font-size: 1rem; }
+        .task-info { display: flex; flex-direction: column; gap: 3px; }
+        .task-name { font-weight: 700; color: #2c3e50; font-size: 1.05rem; }
+        .task-worker { font-size: 0.85rem; color: #3498db; font-weight: 600; }
         .task-date { font-size: 0.75rem; color: #95a5a6; }
         .overdue { color: #e74c3c !important; font-weight: bold; }
 
-        .actions { display: flex; align-items: center; gap: 8px; }
-        .status-btn { padding: 5px 10px; border-radius: 15px; border: none; font-size: 0.7rem; font-weight: bold; cursor: pointer; min-width: 85px; text-transform: uppercase; }
+        .actions { display: flex; align-items: center; gap: 10px; }
+        .status-btn { padding: 6px 12px; border-radius: 20px; border: none; font-size: 0.7rem; font-weight: bold; cursor: pointer; min-width: 90px; text-transform: uppercase; color: white; }
         
-        .todo { background: #f1c40f; color: #fff; }
-        .doing { background: #3498db; color: #fff; }
-        .done { background: #2ecc71; color: #fff; text-decoration: line-through; opacity: 0.7; }
+        .todo { background: #f39c12; }
+        .doing { background: #3498db; }
+        .done { background: #27ae60; text-decoration: line-through; opacity: 0.7; }
         
-        .delete-btn { background: none; border: none; cursor: pointer; font-size: 1.1rem; filter: grayscale(1); }
-        .delete-btn:hover { filter: grayscale(0); }
+        .delete-btn { background: none; border: none; cursor: pointer; font-size: 1.2rem; opacity: 0.5; transition: 0.3s; }
+        .delete-btn:hover { opacity: 1; transform: scale(1.1); }
     </style>
 </head>
 <body>
 
     <div class="container">
         <header>
-            <h1>Work Scheduler</h1>
-            <p>Pantau tugas & progres harian</p>
+            <h1>Task & Progress Manager</h1>
+            <p>Pantau tugas tim secara real-time</p>
         </header>
 
         <div class="progress-section">
             <div class="progress-info">
-                <span>Total Selesai</span>
+                <span>Pekerjaan Selesai</span>
                 <span id="progressPercent">0%</span>
             </div>
             <div class="progress-bar">
@@ -88,9 +103,12 @@
         </div>
 
         <div class="input-card">
-            <input type="text" id="taskInput" placeholder="Contoh: Meeting Proyek A">
-            <input type="date" id="dateInput">
-            <button onclick="addTask()" id="addBtn">Tambah Pekerjaan</button>
+            <input type="text" id="taskInput" placeholder="Apa pekerjaan yang harus dilakukan?">
+            <div class="row">
+                <input type="text" id="workerInput" placeholder="Nama pekerja">
+                <input type="date" id="dateInput">
+            </div>
+            <button onclick="addTask()" id="addBtn">Tambah ke Jadwal</button>
         </div>
 
         <ul id="taskList"></ul>
@@ -98,103 +116,11 @@
 
     <script>
         /* JAVASCRIPT - LOGIKA */
-        let tasks = JSON.parse(localStorage.getItem('myWorkSchedule')) || [];
+        let tasks = JSON.parse(localStorage.getItem('myTeamSchedule')) || [];
 
-        // Jalankan saat aplikasi dibuka
         window.onload = render;
 
         function addTask() {
             const taskInput = document.getElementById('taskInput');
-            const dateInput = document.getElementById('dateInput');
-
-            if (!taskInput.value || !dateInput.value) {
-                alert("Lengkapi nama tugas dan tanggalnya ya!");
-                return;
-            }
-
-            const newTask = {
-                id: Date.now(),
-                text: taskInput.value,
-                deadline: dateInput.value,
-                status: 'todo'
-            };
-
-            tasks.push(newTask);
-            saveAndRender();
-
-            taskInput.value = '';
-            dateInput.value = '';
-        }
-
-        function updateStatus(id) {
-            const task = tasks.find(t => t.id === id);
-            const statusCycle = ['todo', 'doing', 'done'];
-            let nextIndex = (statusCycle.indexOf(task.status) + 1) % statusCycle.length;
-            task.status = statusCycle[nextIndex];
-            saveAndRender();
-        }
-
-        function deleteTask(id) {
-            if(confirm('Hapus tugas ini?')) {
-                tasks = tasks.filter(t => t.id !== id);
-                saveAndRender();
-            }
-        }
-
-        function saveAndRender() {
-            localStorage.setItem('myWorkSchedule', JSON.stringify(tasks));
-            render();
-        }
-
-        function render() {
-            const list = document.getElementById('taskList');
-            list.innerHTML = '';
-
-            const today = new Date().toISOString().split('T')[0];
-
-            // Urutkan berdasarkan tanggal terbaru
-            tasks.sort((a, b) => new Date(a.deadline) - new Date(b.deadline));
-
-            tasks.forEach(task => {
-                const isOverdue = task.deadline < today && task.status !== 'done';
-                
-                const li = document.createElement('li');
-                li.innerHTML = `
-                    <div class="task-info">
-                        <span class="task-name">${task.text}</span>
-                        <span class="task-date ${isOverdue ? 'overdue' : ''}">
-                            📅 ${task.deadline} ${isOverdue ? '- TERLAMBAT' : ''}
-                        </span>
-                    </div>
-                    <div class="actions">
-                        <button class="status-btn ${task.status}" onclick="updateStatus(${task.id})">
-                            ${task.status === 'todo' ? 'To Do' : task.status === 'doing' ? 'In Progress' : 'Selesai'}
-                        </button>
-                        <button class="delete-btn" onclick="deleteTask(${task.id})">🗑️</button>
-                    </div>
-                `;
-                list.appendChild(li);
-            });
-
-            updateProgress();
-        }
-
-        function updateProgress() {
-            const progressFill = document.getElementById('progressFill');
-            const progressPercent = document.getElementById('progressPercent');
-            
-            if (tasks.length === 0) {
-                progressFill.style.width = '0%';
-                progressPercent.innerText = '0%';
-                return;
-            }
-
-            const completed = tasks.filter(t => t.status === 'done').length;
-            const percent = Math.round((completed / tasks.length) * 100);
-            
-            progressFill.style.width = percent + '%';
-            progressPercent.innerText = percent + '%';
-        }
-    </script>
-</body>
-</html>
+            const workerInput = document.getElementById('workerInput');
+            const dateInput = document.getElementById('dateInput
