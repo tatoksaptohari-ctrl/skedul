@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro-Task Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>My Task Tracker</h1>
+            <p>Kelola pekerjaan dengan lebih teratur</p>
+        </header>
+
+        <div class="progress-section">
+            <div class="progress-info">
+                <span>Progress Kerja</span>
+                <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div id="progressFill"></div>
+            </div>
+        </div>
+
+        <div class="input-card">
+            <input type="text" id="taskInput" placeholder="Nama pekerjaan...">
+            <input type="date" id="dateInput">
+            <button onclick="addTask()" id="addBtn">Tambah</button>
+        </div>
+
+        <ul id="taskList">
+            </ul>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
